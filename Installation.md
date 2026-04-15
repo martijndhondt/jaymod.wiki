@@ -6,8 +6,11 @@ Jaymod runs entirely on the server. Players connect with a standard ET Legacy cl
 
 ## Requirements
 
-- [ET Legacy](https://www.etlegacy.com/) dedicated server (Linux or Windows)
-- The Jaymod package (`.pk3` + config files + game module)
+| Platform | Minimum |
+|---|---|
+| Linux | x86 32-bit, GLIBC 2.3.2+, Pentium III 600 MHz |
+| Windows | 98/ME/2000/XP, Pentium III 600 MHz, DirectX 8.1+ |
+| ET version | 2.60b (ET Legacy recommended) |
 
 ---
 
@@ -19,27 +22,40 @@ The release archive (`jaymod-2.2.x.tar.gz`) contains:
 
 ```
 jaymod-2.2.x/
-  jaymod-2.2.x.pk3          ← mod assets (maps, scripts, UI)
-  jaymod.cfg                 ← example server config
-  omni-bot/                  ← OmniBot config and waypoints
+  jaymod-2.2.x.pk3      ← mod assets
+  jaymod.cfg            ← example server config
+  omni-bot/             ← OmniBot config and waypoints
   game/
-    qagame_mp_x86.dll        ← Windows game module
-    qagame_mp_x86.so         ← Linux game module
+    qagame_mp_x86.dll   ← Windows game module
+    qagame_mp_x86.so    ← Linux game module
 ```
 
 ---
 
-## Step 2 — Install on the server
+## Step 2 — Create the server directory layout
 
-1. Create a `jaymod` folder inside your ET Legacy server directory:
+Create a dedicated user account for the server (recommended on Linux):
+
+```bash
+useradd -m etserver
+```
+
+Set up the directory structure:
 
 ```
 etlegacy/
   etmain/
-  jaymod/          ← create this
+  jaymod/
+    jaymod/mapscripts/   ← optional extended mapscripts
+    jaymod/mapconfigs/   ← optional per-map configs
+  log/
 ```
 
-2. Copy the contents of the release archive into the `jaymod/` folder:
+---
+
+## Step 3 — Install the mod files
+
+Copy the contents of the release archive into the `jaymod/` folder:
 
 ```
 etlegacy/jaymod/
@@ -51,31 +67,44 @@ etlegacy/jaymod/
     qagame_mp_x86.so    (Linux)
 ```
 
+Remove any stale `etconfig.cfg` files that may override your settings:
+
+```bash
+rm -f etmain/etconfig.cfg jaymod/etconfig.cfg
+rm -f ~/.etwolf/etmain/etconfig.cfg ~/.etwolf/jaymod/etconfig.cfg
+```
+
 ---
 
-## Step 3 — Configure the server
+## Step 4 — Configure the server
 
-Edit `jaymod.cfg` to set your server name, password, map rotation, and cvars. See [[Configuration & Cvars]] for the full reference.
-
-A minimal working config:
+Edit `jaymod.cfg`. See [[Configuration & Cvars]] for the full reference. A minimal starting config:
 
 ```
 // jaymod.cfg
 set sv_hostname     "My Jaymod Server"
-set g_motd          "Welcome!"
+set g_motd          "Welcome to my server!"
 set g_friendlyFire  1
 set g_announceHP    1
 set g_dynamiteTimer 1
 
+// Admin system
+set g_admin         1
+
+// XP Save
+set g_xpSave        1
+set g_xpSaveTimeout "1h"
+
 // Map rotation
 set d1 "map supplydepot"
 set d2 "map goldrush"
+set d3 "map battery"
 vstr d1
 ```
 
 ---
 
-## Step 4 — Start the server
+## Step 5 — Start the server
 
 ### Linux
 
@@ -89,24 +118,41 @@ vstr d1
 etlded.exe +set fs_game jaymod +exec jaymod.cfg
 ```
 
+Use a startup script (e.g. `serverctl`) to manage start/stop/restart — see [[Server Operation]].
+
 ---
 
-## Step 5 — OmniBot (optional)
+## Step 6 — Grant yourself admin access
 
-OmniBot provides AI bots. To enable it:
+Connect to the server, then from the **server console**:
 
-1. Ensure the `omni-bot/` folder is in place under `jaymod/`
-2. Add to your config:
+```
+!useredit <yourname> level 100
+```
+
+This gives your account the highest admin level. See [[Admin System]] for the full privilege model.
+
+---
+
+## Step 7 — OmniBot (optional)
+
+To enable AI bots add to your config:
 
 ```
 set g_OmniBotEnable 1
 set g_OmniBotPath   "jaymod/omni-bot"
 ```
 
-Bots will join automatically when the map loads.
+Bots join automatically when the map loads. See [[OmniBot]] for details.
 
 ---
 
-## Verifying the install
+## Upgrading from a previous version
 
-Once the server is running, connect with ET Legacy and type `/callvote map supplydepot` in the console. If the Jaymod HUD and features are active, the mod is working correctly.
+1. Shut down the server
+2. Back up `user.db`, `level.db`, `map.db` and your configs
+3. Replace `qagame_mp_x86.so` / `.dll` and the `.pk3` with the new versions
+4. Remove `etconfig.cfg` files
+5. Start the server
+
+> **Note:** If upgrading from pre-2.1.0, `g_xpSave` changed from a filename to a `0`/`1` toggle, and `g_censor` changed from a word-list to a `0`/`1` toggle (words now in `censor.db`). Use the `convert_shrub` Perl script to migrate `shrubbot.cfg` to the new database format.
