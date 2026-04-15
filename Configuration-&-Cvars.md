@@ -199,6 +199,36 @@ Allow players to change class while alive, without dying and respawning.
 
 ---
 
+## Weapons -- g_weapons
+
+A bitmask cvar that enables optional weapon features. Add together the values for each feature you want active.
+
+| Value | Description |
+|---|---|
+| 1 | Field-Ops: extra grenade |
+| 2 | Medic extra ability |
+| 4 | Engineer extra ability |
+| 8 | Full ammo bar |
+| 16 | Half ammo bar |
+| 32 | Helmet damage reduction |
+| 64 | Drop binoculars on death |
+| 128 | Fair rifles balancing |
+| 256 | Enable throwing knives |
+| 512 | Enable poison throwing knives |
+| 1024 | Enable Winchester M97 shotgun |
+| 2048 | Disable adrenaline sharing |
+| 4096 | Enable Molotov cocktails |
+
+**Default:** 0 (no extras)
+
+Examples:
+
+    set g_weapons 768    (throwing knives + poison knives)
+    set g_weapons 1792   (M97 + throwing knives + poison knives)
+    set g_weapons 8191   (enable everything)
+
+---
+
 ## Bots (OmniBot)
 
 | Cvar | Default | Description |

@@ -59,9 +59,12 @@ Medics get a blue poisoning syringe in weapon slot 4. Effects: view sway, visual
 
 Hold fire to charge (up to 1 s), release to throw. Directional momentum from player movement is added. Optionally, thrown knives can poison on hit.
 
-| Cvar | Description |
+| Value | Description |
 |---|---|
-| g_weapons | Bitmask enabling extras including throwing knives and poison knives |
+| 256 | Enable throwing knives |
+| 512 | Enable poison throwing knives |
+
+Example: set g_weapons 768  (throwing knives + poison knives)
 
 ---
 
@@ -243,11 +246,43 @@ Rotating server messages displayed at a configurable interval.
 
 Pump-action shotgun for all classes except Covert-Ops. Fires as the action closes. Single-shell reloading; press fire during reload to interrupt.
 
-| Cvar | Description |
+| Value | Description |
 |---|---|
-| g_weapons | Bitmask enabling extra weapons including the M97 |
+| 1024 | Enable Winchester M97 shotgun |
+
+Example: set g_weapons 1024
 
 ---
+
+
+---
+
+## g_weapons Bitmask
+
+g_weapons is a bitmask cvar: add together the values for each feature you want to enable.
+
+| Value | Name | Description |
+|---|---|---|
+| 1 | SBW_FOPS | Field-Ops: extra grenade |
+| 2 | SBW_MEDIC | Medic extra ability |
+| 4 | SBW_ENGI | Engineer extra ability |
+| 8 | SBW_FULLBAR | Full ammo bar |
+| 16 | SBW_HALFBAR | Half ammo bar |
+| 32 | SBW_HELMET | Helmet damage reduction |
+| 64 | SBW_DROPBINOCS | Drop binoculars on death |
+| 128 | SBW_FAIRRIFLES | Fair rifles balancing |
+| 256 | SBW_THKNIVES | Enable throwing knives |
+| 512 | SBW_PSTHKNIVES | Enable poison throwing knives |
+| 1024 | SBW_M97 | Enable Winchester M97 shotgun |
+| 2048 | SBW_NOADRENALINE | Disable adrenaline sharing |
+| 4096 | SBW_MOLOTOV | Enable Molotov cocktails |
+
+Examples:
+
+    set g_weapons 256    (throwing knives only)
+    set g_weapons 768    (throwing knives + poison knives)
+    set g_weapons 1792   (M97 + throwing knives + poison knives)
+    set g_weapons 8191   (enable everything)
 
 ## Class Stealing / Live Uniform Stealing (Covert-Ops)
 
