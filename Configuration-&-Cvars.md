@@ -778,11 +778,18 @@ Enable wolf-style rate-of-fire (increases firing rate of some weapons).
 
 ### g_announceHP
 
-Tell the victim how many HP their killer had remaining after the kill. Only fires on enemy kills.
+**Default:** `1` | **Flags:** CVAR_ARCHIVE
 
-**Default:** `1`
+Controls both enablement and display position of the HP announcement shown to the victim on kill. Only fires for enemy kills — not teamkills or self-damage.
 
----
+| Value | Behaviour |
+|---|---|
+| `0` | Disabled |
+| `1` | Center-print — large text, upper-center of screen **(default)** |
+| `2` | Popup message — stacks in the left-side kill-message area |
+| `3` | Banner print — small text at top of screen |
+| `4` | Console notification — top-left overlay |
+
 
 ### g_classChange
 

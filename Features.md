@@ -6,11 +6,17 @@ Jaymod adds a wide range of gameplay features to Wolfenstein: Enemy Territory. M
 
 ## Announce HP
 
-When a player is killed by an enemy, the victim receives a center-print message showing the killer's name and remaining HP. Only fires on enemy kills — not teamkills or self-damage.
+When a player is killed by an enemy, the victim receives a message showing the killer's name and remaining HP. Only fires on enemy kills — not teamkills or self-damage.
 
-| Cvar | Default | Description |
-|---|---|---|
-| [`g_announceHP`](Configuration-&-Cvars#g_announceHP) | `1` | Enable HP announcement on kill |
+**Cvar:** [`g_announceHP`](Configuration-&-Cvars#g_announceHP) — controls both enablement and display position (default `1`)
+
+| Value | Behaviour |
+|---|---|
+| `0` | Disabled |
+| `1` | Center-print — large text, upper-center of screen **(default)** |
+| `2` | Popup message — stacks in the left-side kill-message area |
+| `3` | Banner print — small text at top of screen |
+| `4` | Console notification — top-left overlay |
 
 ---
 
