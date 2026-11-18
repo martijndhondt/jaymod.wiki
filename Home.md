@@ -19,6 +19,9 @@ Jaymod is a server-side mod for **Enemy Territory (ET Legacy)**. It extends the 
 
 | Version | Tag | Highlights |
 |---|---|---|
+| [2.2.5](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.5) | `v2.2.5` | Versioned pk3, one package for Windows + Linux, memory-safety fixes, quieter server log |
+| [2.2.4](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.4) | `v2.2.4` | Widescreen and ultrawide support |
+| [2.2.3](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.3) | `v2.2.3` | Configurable announce-HP position |
 | [2.2.2](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.2-etlegacy) | `v2.2.2-etlegacy` | Built-in dynamite countdown timer |
 | [2.2.1](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.1-etlegacy) | `v2.2.1-etlegacy` | Built-in announce-HP on kill |
 | [2.2.0](https://github.com/martijndhondt/jaymod/releases/tag/v2.2.0-etlegacy) | `v2.2.0-etlegacy` | OmniBot ABI fix, GCC/MinGW support, GitHub Actions CI |
@@ -41,6 +44,7 @@ Jaymod is a server-side mod for **Enemy Territory (ET Legacy)**. It extends the 
 - **Shoutcasting** — enhanced spectator mode with passwords
 - **Announce HP** — center-print showing killer's remaining HP to the victim
 - **Dynamite timer** — per-second countdown for planted dynamite
+- **Widescreen & ultrawide** — HUD follows the real screen edges; menus stay undistorted in 4:3
 
 ## Credits
 

@@ -225,6 +225,19 @@ Display a server logo (image or shader) on all player screens. Players can adjus
 
 ---
 
+## Widescreen & Ultrawide Support
+
+Since 2.2.4 the client side adapts to wide resolutions (16:9, 21:9, ...) instead of stretching the original 640x480 layout:
+
+- **HUD** elements anchor to the real screen edges (weapon panel, compass, timer, multiview overlay, fireteam tab, HUD windows).
+- **Sniper scope** side panels and reticle line up on any aspect ratio.
+- **Limbo panel, debriefing and load screen** keep their 4:3 layout centered with black side bars; the command map grid stays aligned.
+- **Menus** (ESC menu, main menu) are centered in 4:3 without distortion while backgrounds still fill the screen; the mouse cursor can reach the full screen width.
+
+No configuration is needed; 4:3 and 5:4 displays look as before.
+
+---
+
 ## Winchester M1897 (M97)
 
 Pump-action shotgun available to all classes except Covert-Ops. Fires each time the action closes with the trigger held (no trigger disconnector). Load one shell at a time; interrupt reload by pressing fire.
